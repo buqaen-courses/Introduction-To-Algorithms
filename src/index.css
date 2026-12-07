@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github.css";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Academic textbook prose styling for rendered session Markdown */
+.course-prose {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: #1E293B;
+}
+
+.course-prose h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0F172A;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.course-prose h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #0F172A;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.course-prose h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.course-prose p {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.course-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.2rem;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.625rem;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.course-prose blockquote p {
+  margin: 0.25rem 0;
+}
+
+.course-prose ul, .course-prose ol {
+  margin: 0.85rem 0 1.1rem;
+  padding-left: 1.5rem;
+}
+
+.course-prose ul {
+  list-style-type: disc;
+}
+
+.course-prose ol {
+  list-style-type: decimal;
+}
+
+.course-prose li {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.course-prose hr {
+  margin: 2.25rem 0;
+  border: 0;
+  border-top: 1px solid #E2E8F0;
+}
+
+.course-prose a {
+  color: #0284C7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.course-prose a:hover {
+  color: #0369A1;
+}
+
+.course-prose code:not(pre code) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.86em;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #0F172A;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+}
+
+.course-prose pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.course-prose pre code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+.course-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-prose thead {
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #CBD5E1;
+}
+
+.course-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: #0F172A;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.course-prose td {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid #F1F5F9;
+  color: #334155;
+  vertical-align: top;
+}
+
+.course-prose tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+.course-prose svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5rem auto;
+}
+
+.course-prose .mermaid-wrapper {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.course-prose .mermaid-wrapper svg {
+  margin: 0 auto;
+}
+
+.course-prose details {
+  margin: 0.9rem 0 1.4rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.65rem;
+  padding: 0.75rem 1.1rem;
+  transition: border-color 150ms ease;
+}
+
+.course-prose details[open] {
+  border-color: #BAE6FD;
+  background-color: #FCFEFF;
+}
+
+.course-prose summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #0284C7;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.course-prose summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-prose summary::before {
+  content: '▸';
+  display: inline-block;
+  font-size: 0.85rem;
+  transition: transform 150ms ease;
+}
+
+.course-prose details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.course-prose .math-inline {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  color: #0F172A;
+}
+
+.course-prose .math-block {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  margin: 1.1rem 0;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.625rem;
+  color: #0F172A;
+  overflow-x: auto;
+}
