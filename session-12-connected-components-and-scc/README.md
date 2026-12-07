@@ -150,6 +150,27 @@ function KOSARAJU_SCC(V, adj):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Counting Undirected Connected Components (Archipelago)
+Graph on `{0..7}` with edges `(0–1), (1–2), (3–4), (5–6), (6–7), (5–7)`:
+- Launch DFS at `0` → visits `{0, 1, 2}` (Component 1).
+- Next unvisited is `3` → visits `{3, 4}` (Component 2).
+- Next unvisited is `5` → visits `{5, 6, 7}` (Component 3).
+- Total: **3 connected components** found in one **$O(V + E)$** sweep!
+
+#### Sample B — Bridge vs. Articulation Point on a Bowtie Network
+Two triangles `{A, B, C}` and `{C, D, E}` joined at a single shared router **`C`**:
+- **Bridges**: **NONE (`0`)!** Every single edge sits on a triangle cycle, so cutting any one cable still leaves all 5 routers connected!
+- **Articulation Points**: **`C`!** If router `C` itself loses power, `{A, B}` and `{D, E}` are completely severed. This shows a graph can have an Articulation Point with **zero Bridges**!
+
+#### Sample C — Web Hyperlink Graph SCC Condensation
+Pages: `Home ↔ Docs`, `Docs → Blog`, `Blog ↔ Forum`, `Forum → Archive` (dead-end page):
+- Kosaraju Pass 1 + Pass 2 discovers **3 SCCs**: `{Home, Docs}` → `{Blog, Forum}` → `{Archive}`.
+- Notice `{Archive}` has no outgoing links back to `Home`—it is a **sink SCC** in the condensation DAG!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Running Pass 2 in *Discovery* Order Instead of *Reverse Finish* Order**: Using discovery order fails whenever Pass 1 starts inside a sink SCC before visiting a source SCC! You **must** push vertices to `finishStack` at the **end** of `DFS1` (postorder).

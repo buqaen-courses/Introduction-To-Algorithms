@@ -168,6 +168,30 @@ Check every path in Step 6: every root-to-NIL path passes through **exactly 2 Bl
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Case 2 Inner Triangle (`LR`) Followed by Case 3 (`LL`)
+Start with `30(B) → L:10(R)` (uncle `30.right = NIL (B)`). Now **insert `20(R)`** as `10.right`:
+1. Red-Red violation between `10(R)` and `20(R)` with **Black/NIL uncle**!
+2. Because `20` is an *inner* right child of a left child (`LR` kink), **Case 2** runs `RotateLeft(10)` → `30(B) → L:20(R) → L:10(R)`.
+3. Now **Case 3** runs `RotateRight(30)` and swaps colors (`20→B`, `30→R`) → **`20(B) [L:10(R), R:30(R)]`**!
+
+#### Sample B — Inserting Sorted Keys `[1, 2, 3, 4, 5, 6]` (Zero Worst-Case Skew)
+| Insert | Action Triggered | Tree Summary |
+| :---: | :--- | :--- |
+| `1, 2` | `1→B`, `2→R` | `1(B) → R:2(R)` |
+| `3` | Case 3 `RotateLeft(1)` | `2(B) [1(R), 3(R)]` |
+| `4` | Case 1 Recolor (`1,3→B, 2→B`) | `2(B) [1(B), 3(B)→R:4(R)]` |
+| `5` | Case 3 `RotateLeft(3)` | `2(B) [1(B), 4(B)(3R, 5R)]` |
+| `6` | Case 1 Recolor (`3,5→B, 4→R`) | `2(B) [1(B), 4(R)(3B, 5B→R:6R)]` |
+
+Notice: **6 sorted insertions required ONLY 2 rotations total**, and every root-to-NIL path has exact black-height `2`!
+
+#### Sample C — Valid vs. Invalid Black-Height Quick Check
+- `10(B) [L:5(B), R:15(R)(L:12(B), R:20(B))]` → **VALID!** Left path (`10→5→NIL`) has 2 blacks; right paths (`10→15→12→NIL`, `10→15→20→NIL`) ALSO have 2 blacks (`15` is Red so it adds 0 to black-height)!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Coloring Newly Inserted Nodes BLACK**: Always insert new nodes as **RED**! Inserting a Black node immediately breaks the equal black-height invariant (Rule 5) on every path through that leaf, which is far harder to repair than a local Red-Red violation.

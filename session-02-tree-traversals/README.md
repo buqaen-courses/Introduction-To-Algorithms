@@ -177,6 +177,45 @@ Let $n$ be the number of nodes, $h$ be the height of the tree, and $w$ be the ma
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Evaluating an Expression Tree With Postorder
+Take the expression tree for `(8 - 3) * (2 + 4)`:
+```text
+        *
+       / \
+      -   +
+     / \ / \
+    8  3 2  4
+```
+- **Preorder (`N-L-R`)** → Prefix notation: `* - 8 3 + 2 4`
+- **Inorder (`L-N-R`)** → Infix notation (with parentheses): `(8 - 3) * (2 + 4)`
+- **Postorder (`L-R-N`)** → Postfix (RPN): `8 3 - 2 4 + *` → evaluates bottom-up: `(8 - 3) = 5`, `(2 + 4) = 6`, `5 * 6 = 30`!
+
+#### Sample B — Asymmetric Tree With Missing Children
+```text
+        10
+       /  \
+      5    20
+       \   /
+        8 15
+```
+| Traversal | Exact Output | Why? |
+| :--- | :--- | :--- |
+| **Preorder** | `[10, 5, 8, 20, 15]` | Visit root `10`, dive left (`5 → 8`), dive right (`20 → 15`) |
+| **Inorder** | `[5, 8, 10, 15, 20]` | Sorted ascending! `5` has no left child so `5` prints before its right child `8` |
+| **Postorder** | `[8, 5, 15, 20, 10]` | Children finish before parents (`8` before `5`, `15` before `20`, both before `10`) |
+| **Level-Order (BFS)** | `[10, 5, 20, 8, 15]` | Layer 0: `[10]`, Layer 1: `[5, 20]`, Layer 2: `[8, 15]` |
+
+#### Sample C — "Right-Side View" of a Tree Using Level-Order BFS
+Suppose you stand to the right of the Sample B tree and list the **last node visible on each level**:
+- Level 0 (`[10]`) → last is **`10`**
+- Level 1 (`[5, 20]`) → last is **`20`**
+- Level 2 (`[8, 15]`) → last is **`15`**
+- Output: `[10, 20, 15]`. By snapshotting `levelSize = Q.size()` at each BFS layer and recording index `levelSize - 1`, this classic interview problem runs in **$O(n)$**!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Using a Stack Instead of a Queue for Level-Order**: Replacing `dequeue()` (front) with `pop()` (back) silently turns BFS into a reverse-preorder DFS!

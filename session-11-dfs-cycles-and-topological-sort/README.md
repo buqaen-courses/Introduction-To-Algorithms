@@ -148,6 +148,29 @@ function KAHN_TOPO_SORT(V, adj):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Diamond DAG: Why a Revisited `BLACK` Vertex Is NOT a Cycle!
+Consider the 4-node DAG: `A → B`, `A → C`, `B → D`, `C → D`.
+1. DFS starts `A(GRAY) → B(GRAY) → D(GRAY)`. `D` finishes (`BLACK`), `B` finishes (`BLACK`).
+2. DFS returns to `A`, descends to `C(GRAY)`, and inspects `C → D`.
+3. `D` is already **`BLACK`** (NOT `GRAY`!) — so `C → D` is a **Cross Edge**. **Zero cycles!** (A naive 2-state `visited[]` check would falsely report a cycle here!)
+
+#### Sample B — Detecting a Circular Package Dependency Deadlock
+Packages: `app → auth`, `auth → db`, `db → cache`, `cache → auth`:
+- DFS traces `app(GRAY) → auth(GRAY) → db(GRAY) → cache(GRAY)` and inspects `cache → auth`.
+- Because `auth` is **`GRAY`** (currently active on the stack!), DFS immediately catches the **Back Edge `cache → auth`** and prints the exact deadlock cycle: **`auth → db → cache → auth`**!
+
+#### Sample C — Kahn's Topological Sort on a Build Pipeline
+Edges: `fetch → parse`, `fetch → lint`, `parse → compile`, `lint → bundle`, `compile → bundle`:
+- Initial `inDeg`: `fetch:0, parse:1, lint:1, compile:1, bundle:2`.
+- Pop `fetch` → unlocks `parse, lint`.
+- Pop `parse` → unlocks `compile`. Pop `lint` → `bundle` drops `2→1`.
+- Pop `compile` → `bundle` drops `1→0` (unlocked!). Pop `bundle`.
+- Valid build order: **`[fetch, parse, lint, compile, bundle]`**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Using Only a 2-State `visited[]` Boolean to Detect Cycles in a *Directed* Graph!** Consider the diamond DAG `A → B`, `A → C`, `B → D`, `C → D`. When DFS visits `D` via `B`, marks `visited[D] = true`, finishes `D`, and later reaches `D` via `C`, seeing `visited[D] == true` is a **Cross Edge**, NOT a cycle! Directed cycle detection **MUST** distinguish `GRAY` (on current recursion stack) from `BLACK` (finished).

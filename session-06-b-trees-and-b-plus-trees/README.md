@@ -185,6 +185,25 @@ Let $n$ be the number of records and $m$ be the branching factor (order, typical
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Deletion Underflow: Borrow vs. Merge (Order $m = 4$, Min 1 Key/Leaf)
+Suppose Root is `[20, 45]` with leaves `[5, 12] ↔ [20] ↔ [45, 60, 72]`:
+1. **Delete `20`**: Middle leaf becomes `[]` (underflow!). Right sibling `[45, 60, 72]` has **spare keys** → **Borrow `45`** into the middle leaf (`[45]`), leave right leaf `[60, 72]`, and update the parent routing key from `45` to **`60`** (`Root = [20, 60]`)! Zero page deallocations!
+2. Now suppose instead leaves were `[5] ↔ [20] ↔ [45]` and we **delete `20`**: Neither sibling has spare keys → **Merge** with left sibling `[5]`, remove routing key `20` from Root (`Root = [45]`), and relink `[5] ↔ [45]`.
+
+#### Sample B — SQL `BETWEEN` Query: B+ Tree vs. Full Table Scan
+Suppose a `users` table has **10,000,000 rows** across **150,000 disk pages**, and you run:
+`SELECT * FROM users WHERE age BETWEEN 25 AND 27;` (matches 2,000 rows across 32 leaf pages):
+- **Full Table Scan**: Reads all **150,000 pages** (~1.2 seconds).
+- **B+ Tree Index**: Descends **3 internal pages** to the first `age = 25` leaf, then follows `next` pointers across **32 contiguous leaf pages** → **35 total page reads (~0.4 ms — 3,000× faster!)**.
+
+#### Sample C — Cascading Split Growing Tree Height by +1 (Order $m = 3$, Max 2 Keys)
+- Start with Root `[15, 30]` pointing to leaves `[5, 10] ↔ [15, 20] ↔ [30, 40]`.
+- Insert `50` → right leaf `[30, 40, 50]` splits into `[30]` and `[40, 50]`, copying up `40` into Root → Root overflows as `[15, 30, 40]` → Root splits into internal nodes `[15]` and `[40]`, **pushing up `30`** into a brand-new Root `[30]`! All 4 leaves simultaneously jump from depth 1 to depth 2!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Forgetting Copy-Up vs. Push-Up in B+ Trees**: When splitting a **leaf**, the separator key is **copied** up (stays in the right leaf). When splitting an **internal** node, the median key is **pushed** up (removed from the children, just like a classic B-Tree).

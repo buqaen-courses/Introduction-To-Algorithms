@@ -166,6 +166,25 @@ function KRUSKAL_MST(V, edges):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Kruskal With Negative Edge Weights (Still 100% Optimal!)
+Edges on `{A, B, C, D}`: `(A, B, -5)`, `(B, C, -2)`, `(C, D, 4)`, `(A, C, -1)`, `(B, D, 6)`:
+- Sorted ascending: `(-5: A-B)`, `(-2: B-C)`, `(-1: A-C)`, `(4: C-D)`, `(6: B-D)`.
+- Accept `A–B (-5)`, accept `B–C (-2)`, **reject** `A–C (-1)` (cycle `A-B-C`!), accept `C–D (4)` → **Total MST weight = `-3`**!
+
+#### Sample B — Disconnected Graph Producing a Minimum Spanning Forest
+Edges on `{0, 1, 2, 3, 4}`: `(0,1,2), (1,2,3), (0,2,5)` and `(3,4,1)`:
+- Kruskal accepts `(3,4,1)`, `(0,1,2)`, `(1,2,3)`, rejects `(0,2,5)`.
+- Stops with **`3` edges (`< V - 1 = 4`)** and 2 components `{0,1,2}` and `{3,4}` — a valid **Minimum Spanning Forest** of weight `6`!
+
+#### Sample C — Maximum Spanning Tree for High-Bandwidth Backbone
+Given fiber link capacities in Gbps: `(A,B,10), (B,C,40), (A,C,25), (C,D,30), (B,D,15)`:
+- Sort **descending**: `(B,C,40)`, `(C,D,30)`, `(A,C,25)`, `(B,D,15)`, `(A,B,10)`.
+- Accept `(B,C,40)`, `(C,D,30)`, `(A,C,25)` → `3 = V - 1` edges! Total max bandwidth = **`95 Gbps`**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Forgetting `parent[x] = FIND(parent, parent[x])` (Path Compression)**: Merely calling `return FIND(parent, parent[x])` without assigning back to `parent[x]` disables path compression completely!

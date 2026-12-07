@@ -164,6 +164,28 @@ function DELETE(node, k):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Same 5 Keys, Three Completely Different BST Shapes!
+The exact same set `{10, 20, 30, 40, 50}` builds dramatically different trees depending solely on **insertion order**:
+1. **Insert `[30, 20, 40, 10, 50]`** → Balanced height `h = 2` (max 3 comparisons per search).
+2. **Insert `[10, 50, 20, 40, 30]`** → Zigzag degenerate chain `10 → R:50 → L:20 → R:40 → L:30` of height **`h = 4`** (still $O(n)$!).
+3. **Insert `[50, 40, 30, 20, 10]`** → Pure left-skewed linked list of height **`h = 4`**.
+
+#### Sample B — All Three Deletion Cases Side by Side
+Start with BST `{40, 20, 60, 10, 30, 50, 70, 55}`:
+- **Delete `10` (Case 1 — Leaf)**: Simply set `20.left = NULL`.
+- **Delete `50` (Case 2 — 1 Right Child `55`)**: Bypass `50` by setting `60.left = 55` directly!
+- **Delete `40` (Case 3 — Root With 2 Children)**: Go right (`60`), then all the way left (`55`, since `50` was just deleted). Copy `55` into the root and set `60.left = NULL`! New root = `55`.
+
+#### Sample C — Finding `floor(k)` (Largest Key $\le k$) in $O(h)$
+Suppose you query `floor(36)` on `{40, 20, 60, 10, 30, 50, 70}`:
+- At `40`: `36 < 40` → too big, move left to `20`.
+- At `20`: `36 > 20` → **`20` is a valid candidate** (`best = 20`), move right to `30` to see if we can get closer!
+- At `30`: `36 > 30` → **`30` is even closer** (`best = 30`), move right to `NULL` → return **`30`**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Checking Only Immediate Children When Validating a BST**: A tree with root `10`, left child `5`, and right child of `5` equal to `12` satisfies `5 < 10` and `12 > 5` locally—yet it **violates** the BST invariant because `12` is in `10`'s left subtree! Validation must pass `(minBound, maxBound)` down the recursion.

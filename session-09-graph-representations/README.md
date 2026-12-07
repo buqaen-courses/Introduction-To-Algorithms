@@ -129,6 +129,25 @@ Look at that real-world contrast: storing a city map of 100,000 intersections as
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Undirected Social Graph (Why Adjacency Lists Win)
+Suppose 5 users `{Alice, Bob, Cara, Dan, Eve}` have 4 friendships: `(Alice–Bob), (Alice–Cara), (Bob–Dan), (Cara–Eve)`:
+- **Adjacency List** (8 total list entries = $2|E|$):
+  `Alice: [Bob, Cara]`, `Bob: [Alice, Dan]`, `Cara: [Alice, Eve]`, `Dan: [Bob]`, `Eve: [Cara]`.
+- **Adjacency Matrix**: $5 \times 5 = 25$ cells, of which **17 cells are `0`** (68% wasted—and on 10M users, 99.999% wasted!).
+
+#### Sample B — Implicit 2D Grid Graph (Zero Explicit Edges Stored!)
+In game maps, robotics, and maze puzzles, an $R \times C$ grid is a graph where each cell `(r, c)` has up to 4 neighbors `(r±1, c), (r, c±1)`:
+- You do **NOT** even need an Adjacency List or Matrix! Neighbors are generated on the fly in $O(1)$ using `dirs = [[1,0], [-1,0], [0,1], [0,-1]]`.
+- Here $V = R \cdot C$ and $E \le 4 R \cdot C = O(V)$, so BFS/DFS runs in **$O(R \cdot C)$**!
+
+#### Sample C — Weighted Flight Table (When a Matrix Shines)
+Suppose an airline tracks direct fuel costs among just **25 regional hubs** where almost every pair has a direct route ($E \approx 580$ out of $600$ possible pairs):
+- A $25 \times 25$ float matrix occupies only **2.5 KB** (fits entirely inside L1 CPU cache!) and answers `fuelCost[u][v]` in **1 nanosecond ($O(1)$)**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Forgetting to Add the Reverse Edge `(v, u)` for Undirected Graphs**: Adding only `adj[u].push(v)` accidentally turns an undirected graph into a directed graph!

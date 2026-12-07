@@ -146,6 +146,34 @@ function HEAP_SORT(A):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Top-$K$ Streaming Trace (`K = 3` Largest From `[4, 15, 2, 9, 21, 7, 18]`)
+| Incoming `x` | Action on Size-3 Min-Heap | Min-Heap After (`peek = smallest of top 3`) |
+| :---: | :--- | :--- |
+| `4, 15, 2` | Size `< 3` → push all 3 | `[2, 15, 4]` (`peek = 2`) |
+| `9` | `9 > 2` → replace root `2` with `9`, `siftDown` | `[4, 15, 9]` (`peek = 4`) |
+| `21` | `21 > 4` → replace `4` with `21`, `siftDown` | `[9, 15, 21]` (`peek = 9`) |
+| `7` | `7 <= 9` → **discard in $O(1)$!** | `[9, 15, 21]` |
+| `18` | `18 > 9` → replace `9` with `18`, `siftDown` | **`[15, 18, 21]`** (Exact Top 3!) |
+
+#### Sample B — Merging $k = 3$ Sorted Server Log Files
+Logs by timestamp: `S1 = [1, 7, 12]`, `S2 = [3, 5, 15]`, `S3 = [2, 9]`:
+1. Initialize Min-PQ with first element of each stream: `[(1, S1), (2, S3), (3, S2)]`.
+2. Pop `(1, S1)` → emit `1`, push `(7, S1)`. PQ: `[(2, S3), (3, S2), (7, S1)]`.
+3. Pop `(2, S3)` → emit `2`, push `(9, S3)`. PQ: `[(3, S2), (7, S1), (9, S3)]`.
+4. Continue popping/pushing → merged output `[1, 2, 3, 5, 7, 9, 12, 15]` in **$O(N \log 3)$** using only **3 slots** in RAM!
+
+#### Sample C — Running Median Stream Using Two Balanced Heaps (`[5, 15, 1, 3, 8]`)
+Keep `lower` (Max-Heap) and `upper` (Min-Heap) balanced (`0 ≤ |lower| - |upper| ≤ 1`):
+- After `5`: `lower=[5]`, `upper=[]` → median = **`5`**
+- After `15`: `lower=[5]`, `upper=[15]` → median = **`(5+15)/2 = 10`**
+- After `1`: `lower=[5, 1]`, `upper=[15]` → median = **`5`**
+- After `3`: `lower=[3, 1]`, `upper=[5, 15]` → median = **`(3+5)/2 = 4`**
+- After `8`: `lower=[5, 3, 1]`, `upper=[8, 15]` → median = **`5`**!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Building a Min-Heap When Sorting Ascending In-Place**: If you build a Min-Heap and swap the root to the back, you sort **descending**! Use a **Max-Heap** for ascending in-place Heap Sort.

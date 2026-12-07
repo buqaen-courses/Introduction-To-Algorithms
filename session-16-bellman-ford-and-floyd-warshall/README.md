@@ -155,6 +155,34 @@ function FLOYD_WARSHALL(V, W):                   // W[i][j] = weight (0 on diag,
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Currency Arbitrage Loop via Bellman-Ford
+Suppose exchange rates are `USD → EUR (0.90)`, `EUR → GBP (0.85)`, `GBP → USD (1.35)`:
+- Product around the loop: $0.90 \times 0.85 \times 1.35 = \mathbf{1.03275 > 1}$ (+3.275% risk-free profit!).
+- Convert weights via $w = -\ln(\text{rate})$:
+  - `USD → EUR`: $+0.1054$, `EUR → GBP`: $+0.1625$, `GBP → USD`: $-0.3001$.
+  - Cycle sum: $+0.1054 + 0.1625 - 0.3001 = \mathbf{-0.0322 < 0}$ → Pass $V$ of Bellman-Ford flags the arbitrage loop automatically!
+
+#### Sample B — Worst-Case Reverse Edge Order (Why All $V - 1$ Passes Are Needed)
+Take a simple 4-node line `0 → 1 (1) → 2 (1) → 3 (1)`, but list the edges **backwards** in the edge array: `[(2→3, 1), (1→2, 1), (0→1, 1)]`:
+- **Pass 1**: Only `0→1` relaxes (`dist = [0, 1, ∞, ∞]`).
+- **Pass 2**: Only `1→2` relaxes (`dist = [0, 1, 2, ∞]`).
+- **Pass 3 (`V - 1`)**: Only `2→3` relaxes (`dist = [0, 1, 2, 3]`).
+Because edge order is arbitrary, a path of $V - 1$ edges may propagate only 1 hop per pass—proving why $V - 1$ passes are necessary in the worst case!
+
+#### Sample C — Floyd-Warshall for Transitive Closure (Boolean Reachability)
+Replace `min` with `OR` (`||`) and `+` with `AND` (`&&`):
+```text
+for k ← 0 to V - 1:
+    for i ← 0 to V - 1:
+        for j ← 0 to V - 1:
+            reach[i][j] ← reach[i][j] OR (reach[i][k] AND reach[k][j])
+```
+In 4 lines, you know whether **every vertex `i` can reach every vertex `j`** (Warshall's Algorithm)!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Putting `k` as the INNERMOST Loop in Floyd-Warshall (`for i, for j, for k`)!** This is the single most famous Floyd-Warshall bug! If `k` is not the **outermost** loop, you try to combine unfinished paths that haven't yet allowed earlier intermediate nodes—producing silently wrong distances! **Always loop `k` outermost: `for k → for i → for j`!**

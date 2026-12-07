@@ -163,6 +163,24 @@ Look at Step 4: `(6, B*)` is a textbook example of **lazy deletion**—we pushed
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — One Vertex Relaxed THREE Times Before Settling (Lazy Deletion in Action)
+Edges from `S`: `S→T (20)`, `S→A (2)`, `A→T (10)`, `A→B (3)`, `B→T (4)`:
+1. Pop `S (0)` → `dist[T] = 20`, push `(20, T)`, `(2, A)`.
+2. Pop `A (2)` → `2 + 10 = 12 < 20`, update `dist[T] = 12`, push `(12, T)`, `(5, B)`.
+3. Pop `B (5)` → `5 + 4 = 9 < 12`, update `dist[T] = 9`, push `(9, T)`.
+4. Pop `(9, T)` → **Settled at `9`!** Later pops `(12, T)` and `(20, T)` both fail `d > dist[T]` and are skipped in $O(1)$!
+
+#### Sample B — Zero-Weight Edges (Still Valid for Dijkstra!)
+Suppose a subway transfer between `Platform_1` and `Platform_2` has weight **`0`** (`dist[u] + 0 < dist[v]`):
+- Does weight `0` break Dijkstra? **NO!** Dijkstra only requires **$w(u, v) \ge 0$** (non-negative). Zero-weight edges never shrink a path below the currently popped minimum!
+
+#### Sample C — Why Early Exit Only Works on `POP`, Never on `PUSH`
+In Sample A, `T` was first pushed into the PQ at Step 1 with distance `20`. Stopping as soon as `T` entered the PQ would return **`20`** (wrong!). Waiting until `T` is **popped** as the minimum element returns the true optimal distance **`9`**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Forgetting `if d > dist[u]: continue` (Stale-Entry Guard)**: Without this one line, every stale duplicate re-scans all outgoing edges of `u`—degrading runtime to $O(E^2 \log V)$ on dense graphs!

@@ -131,6 +131,24 @@ function PRIM_MST(V, adj, start = 0):
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Prim's MST vs. Dijkstra's Shortest-Path Tree Divergence
+Consider a 3-node triangle: `S–A (weight 6)`, `S–B (weight 6)`, `A–B (weight 1)`:
+- **Prim starting at `S`**: Pops `S–A (6)`, then immediately grabs `A–B (1)` → MST total weight = **`7`**, though path `S→A→B` costs `7`.
+- **Dijkstra starting at `S`**: Pops `S–A (6)` AND `S–B (6)` (since `6 + 1 = 7 > 6`) → Shortest-path tree total weight = **`12`**, giving distance `6` to `B`!
+
+#### Sample B — Starting Prim From Two Different Vertices (`A` vs. `F`)
+On the 6-node graph in Section 2 (`A-B:1, B-C:2, A-D:3, D-E:4, E-F:5, B-E:6, C-F:7`):
+- **Start at `A`**: Acceptance order is `A–B(1) → B–C(2) → A–D(3) → D–E(4) → E–F(5)` (Total = `15`).
+- **Start at `F`**: Acceptance order is `F–E(5) → E–D(4) → D–A(3) → A–B(1) → B–C(2)` (Total = **`15`** — exact same 5 edges in a different order!).
+
+#### Sample C — Multiple Valid MSTs Under Tied Weights
+Take a square `A–B (5)`, `B–C (5)`, `C–D (5)`, `D–A (5)` with diagonal `A–C (8)`:
+- Removing *any* one of the 4 outer edges gives a valid MST of total weight **`15`**. Prim and Kruskal may pick different tied edges, yet both are guaranteed to produce the exact same optimal weight `15`.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Confusing Prim's Priority (`w(u, v)`) With Dijkstra's Priority (`dist[u] + w(u, v)`)**: Prim wants the cheapest *single edge* connecting a new vertex to the existing tree; Dijkstra wants the shortest *cumulative path* from the source `S`! Mixing them up produces completely wrong trees!

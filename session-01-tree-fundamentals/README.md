@@ -193,6 +193,42 @@ Let $n$ be the number of nodes and $h$ be the height of the tree. Note that for 
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Arithmetic Expression Tree (`(3 + 4) * (9 - 2)`)
+Compilers parse mathematical formulas into a **Full Binary Tree** where every **internal node** is an operator (`+`, `-`, `*`) and every **leaf** is a number:
+```text
+          *          (Depth 0, Height 2, Degree 2)
+        /   \
+       +     -       (Depth 1, Height 1, Degree 2 each)
+      / \   / \
+     3   4 9   2     (Depth 2, Height 0, Leaves: Degree 0)
+```
+- **Nodes**: `7` (3 internal operators + 4 leaf numbers). **Edges**: `6`.
+- Notice: Because every operator has exactly 2 operands and all 4 numbers sit at depth 2, this tree is simultaneously **Full**, **Complete**, AND **Perfect**!
+
+#### Sample B — Unix Directory Hierarchy (General $k$-ary Rooted Tree)
+Trees do not have to be binary! A filesystem folder can contain 0, 1, or 50 children:
+```text
+/home (depth 0, height 2, degree 2)
+├── docs (depth 1, height 1, degree 2)
+│   ├── syllabus.pdf (depth 2, leaf)
+│   └── notes.md     (depth 2, leaf)
+└── src  (depth 1, height 1, degree 1)
+    └── server.ts    (depth 2, leaf)
+```
+- Notice how a node's **degree** is simply its direct child count (`degree(/home) = 2`, `degree(src) = 1`), while **subtree size** counts all descendants (`size(docs) = 3`).
+
+#### Sample C — Why Flat Arrays Fail on a Right-Skewed 4-Node Tree
+Consider a 4-node right-skewed chain `10 → R:20 → R:30 → R:40`:
+- `10` sits at index `0`.
+- `20 = right(0) = 2(0) + 2 = 2`.
+- `30 = right(2) = 2(2) + 2 = 6`.
+- `40 = right(6) = 2(6) + 2 = 14`!
+- Flat array needed: `[10, _, 20, _, _, _, 30, _, _, _, _, _, _, _, 40]` → **15 slots to store 4 integers** (11 empty wasted slots!). With a node-pointer layout, those 4 nodes take just **4 small objects**.
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Confusing Height and Depth**: Depth counts edges **down from the root** (`depth(root) = 0`), while height counts edges **up from the deepest leaf** (`height(leaf) = 0`). The root has the smallest depth (`0`) and the largest height!

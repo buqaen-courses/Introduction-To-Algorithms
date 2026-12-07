@@ -168,6 +168,27 @@ Most nodes sit near the bottom where sinking costs almost nothing!
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Floyd's Bottom-Up `BUILD_MIN_HEAP` on Reverse-Sorted `[70, 60, 50, 40, 30, 20, 10]`
+Start at last internal node `i = floor(7/2) - 1 = 2` down to `0`:
+- `i = 2` (`50`, children `20, 10`): swap `50 ↔ 10` → `[70, 60, 10, 40, 30, 20, 50]` (1 swap).
+- `i = 1` (`60`, children `40, 30`): swap `60 ↔ 30` → `[70, 30, 10, 40, 60, 20, 50]` (1 swap).
+- `i = 0` (`70`, children `30, 10`): swap `70 ↔ 10` (idx 2), then swap `70 ↔ 20` (idx 5) → **`[10, 30, 20, 40, 60, 70, 50]`** (2 swaps).
+- **Total**: just **4 swaps** to heapify the worst-case reverse-sorted array!
+
+#### Sample B — Max-Heap `INSERT(30)` & `EXTRACT_MAX()`
+Start with Max-Heap `[25, 18, 20, 10, 14, 9]`:
+1. **`INSERT(30)`**: Append at index `6` → `parent(6)=2 (20)` → swap `30 ↔ 20` → `parent(2)=0 (25)` → swap `30 ↔ 25` → `[30, 18, 25, 10, 14, 9, 20]`.
+2. **`EXTRACT_MAX()`**: Save `30`, move `A[6]=20` to `A[0]` → `[20, 18, 25, 10, 14, 9]` → swap `20` with **larger** child `25` (idx 2) → **`[25, 18, 20, 10, 14, 9]`**.
+
+#### Sample C — Arbitrary Deletion at Known Index (`deleteAt(idx = 1)`)
+In Min-Heap `[4, 15, 6, 20, 18, 8, 9]`, remove index `1` (value `15`):
+- Move last item `A[6] = 9` into slot `1` and pop back → `[4, 9, 6, 20, 18, 8]`.
+- Compare `9` with parent `A[0] = 4` (`9 >= 4`, no `siftUp`) and with children `20, 18` (`9 <= 18`, no `siftDown`) → **done in $O(1)$!** (If the last element had been `2`, `siftUp(1)` would lift `2` above `4` in $O(\log n)$!)
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Mixing 0-Indexed and 1-Indexed Heap Formulas**:

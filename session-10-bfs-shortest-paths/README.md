@@ -138,6 +138,29 @@ Trace backwards from `F` via `parent[]`: `F ← D ← B ← A` → Shortest path
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — Multi-Source BFS (Distance to Nearest Exit in a 1D/2D Grid)
+Suppose exits sit at `(0, 0)` and `(2, 3)` in a `3 × 4` open room:
+- **Init**: Push BOTH `(0, 0)` and `(2, 3)` into Queue `Q` at once with `dist = 0`!
+- **Wave 1**: Marks every cell 1 step from *either* exit with `dist = 1`.
+- **Wave 2**: Marks every cell 2 steps away with `dist = 2`.
+- Result: Every cell learns its distance to the **closest exit** in a single **$O(R \cdot C)$** pass!
+
+#### Sample B — Word Ladder (`HIT → COG` Changing 1 Letter per Step)
+Dictionary: `{HIT, HOT, DOT, DOG, LOT, LOG, COG}`. Connect two words by an undirected edge if they differ in exactly 1 character:
+- Layer 0: `HIT` (`dist = 0`)
+- Layer 1: `HOT` (`dist = 1`)
+- Layer 2: `DOT, LOT` (`dist = 2`)
+- Layer 3: `DOG, LOG` (`dist = 3`)
+- Layer 4: **`COG` (`dist = 4`)** → Shortest transformation: **`HIT → HOT → DOT → DOG → COG`**!
+
+#### Sample C — Bipartite Check: 4-Cycle (Pass) vs. 5-Cycle (Fail)
+- **Square `A—B—C—D—A` (length 4, even)**: `A=Blue`, `B,D=Amber`, `C=Blue`. Every edge connects Blue to Amber → **Bipartite!**
+- **Pentagon `A—B—C—D—E—A` (length 5, odd)**: `A=Blue`, `B,E=Amber`, `C,D=Blue` → edge `C—D` connects **Blue to Blue** → **NOT Bipartite!**
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Marking `visited[u] = true` on `DEQUEUE` Instead of `ENQUEUE`!** This is the #1 BS CS exam & coding bug. If you wait until `dequeue()` to mark `visited`, multiple nodes in the same layer will enqueue the same neighbor `F` over and over—exploding queue size and blowing up runtime on dense graphs! **Always mark `visited[v] = true` right when you enqueue `v`.**

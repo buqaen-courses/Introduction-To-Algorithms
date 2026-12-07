@@ -209,6 +209,28 @@ Notice Step 6! Inserting `25` makes `40` left-heavy (`BF=+1`) while `20` becomes
 
 ---
 
+### Additional Worked Samples
+
+#### Sample A — RR Single Left Rotation (Sorted Ascending Stream `[10, 20, 30]`)
+- Insert `10`, then `20` (`BF(10) = -1`), then `30`:
+- `BF(10) = -2`, `BF(20) = -1` → **RR Case**!
+- `RotateLeft(10)` lifts **`20`** to the root (`L:10, R:30`), resetting every BF to `0`. Notice how an AVL tree automatically turns sorted input into a balanced tree!
+
+#### Sample B — RL Double Rotation (`[10, 30, 20]`)
+- Insert `10`, then `30` (right of `10`), then `20` (left of `30`).
+- `BF(10) = -2` (right-heavy), while `BF(30) = +1` (left-heavy) → **RL Dog-Leg Case**!
+- Step 1 (`RotateRight(30)`): straightens `10 → R:20 → R:30`.
+- Step 2 (`RotateLeft(10)`): promotes **`20`** to root (`L:10, R:30`). Every BF = `0`!
+
+#### Sample C — Deletion Triggering a Rotation Without Touching the Heavy Side
+Take balanced AVL tree: root `50`, `L:30 (L:20)`, `R:70 (L:60, R:80 (R:90))` (`BF(50) = 1 - 2 = -1`).
+- Now **`DELETE(20)`**:
+  - `30` shrinks from height `1` to `0` (`BF(30) = 0`).
+  - `50` jumps to **`BF(50) = 0 - 2 = -2`** while `BF(70) = 0 - 1 = -1` → **RR Case**!
+  - `RotateLeft(50)` promotes **`70`** as the new root, attaches `60` as `50.right`, and balances the entire tree!
+
+---
+
 ## 5. Common Pitfalls
 
 1. **Updating `y.height` Before `z.height` Inside a Rotation**: After `RotateRight(z)`, `z` is now a *child* of `y`. If you compute `y.height` first, it reads `z`'s stale height! Always update the lowered node (`z`) first, then the promoted node (`y`).

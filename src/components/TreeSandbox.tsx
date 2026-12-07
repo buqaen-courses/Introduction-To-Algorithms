@@ -265,10 +265,40 @@ export function TreeSandbox({ initialMode = 'avl' }: TreeSandboxProps) {
       setSteps(allSteps);
       setStepIdx(0);
       setIsPlaying(true);
-    } else if (presetKey === 'avl-4-rotations') {
+    } else if (presetKey === 'bst-zigzag') {
       let curr: VisualTreeNode | null = null;
       const allSteps: TreeStep[] = [];
-      for (const k of [40, 20, 10, 25, 30, 22, 50]) {
+      for (const k of [10, 50, 20, 40, 30]) {
+        const s = generateBSTInsertSteps(curr, k);
+        allSteps.push(s[s.length - 1]);
+        curr = s[s.length - 1].tree;
+      }
+      setSteps(allSteps);
+      setStepIdx(0);
+      setIsPlaying(true);
+    } else if (presetKey === 'bst-delete-root') {
+      const balanced = buildBSTFromKeys(DEFAULT_BST_KEYS);
+      const delSteps = generateBSTDeleteSteps(balanced, 50);
+      setSteps(delSteps);
+      setStepIdx(0);
+      setIsPlaying(true);
+    } else if (
+      presetKey === 'avl-ll' ||
+      presetKey === 'avl-rr' ||
+      presetKey === 'avl-lr' ||
+      presetKey === 'avl-rl' ||
+      presetKey === 'avl-4-rotations'
+    ) {
+      const sequences: Record<string, number[]> = {
+        'avl-ll': [30, 20, 10],
+        'avl-rr': [10, 20, 30],
+        'avl-lr': [30, 10, 20],
+        'avl-rl': [10, 30, 20],
+        'avl-4-rotations': [40, 20, 10, 25, 30, 22, 50],
+      };
+      let curr: VisualTreeNode | null = null;
+      const allSteps: TreeStep[] = [];
+      for (const k of sequences[presetKey]) {
         const s = generateAVLInsertSteps(curr, k);
         allSteps.push(...s);
         curr = s[s.length - 1].tree;
@@ -276,10 +306,47 @@ export function TreeSandbox({ initialMode = 'avl' }: TreeSandboxProps) {
       setSteps(allSteps);
       setStepIdx(0);
       setIsPlaying(true);
-    } else if (presetKey === 'heap-sort-demo') {
-      const demo = [18, 5, 24, 9, 14, 3, 21];
-      setHeapArr(demo);
-      setSteps(generateHeapSortSteps(demo));
+    } else if (presetKey === 'heap-siftup') {
+      const nextSteps = generateMinHeapInsertSteps(DEFAULT_HEAP_ARR, 2);
+      const finalArr = nextSteps[nextSteps.length - 1]?.arrayView ?? DEFAULT_HEAP_ARR;
+      setHeapArr(finalArr);
+      setSteps(nextSteps);
+      setStepIdx(0);
+      setIsPlaying(true);
+    } else if (presetKey === 'heap-extract2') {
+      const firstSteps = generateMinHeapExtractSteps(DEFAULT_HEAP_ARR);
+      const afterFirst = firstSteps[firstSteps.length - 1]?.arrayView ?? [];
+      const secondSteps = generateMinHeapExtractSteps(afterFirst);
+      const finalArr = secondSteps[secondSteps.length - 1]?.arrayView ?? afterFirst;
+      setHeapArr(finalArr);
+      setSteps([...firstSteps, ...secondSteps]);
+      setStepIdx(0);
+      setIsPlaying(true);
+    } else if (presetKey === 'heap-reverse') {
+      let currArr: number[] = [];
+      const allSteps: TreeStep[] = [];
+      for (const k of [50, 40, 30, 20, 10]) {
+        const s = generateMinHeapInsertSteps(currArr, k);
+        allSteps.push(...s);
+        currArr = s[s.length - 1]?.arrayView ?? currArr;
+      }
+      setHeapArr(currArr);
+      setSteps(allSteps);
+      setStepIdx(0);
+      setIsPlaying(true);
+    } else if (
+      presetKey === 'heap-sort-demo' ||
+      presetKey === 'heap-sort-reverse' ||
+      presetKey === 'heap-sort-dupes'
+    ) {
+      const demos: Record<string, number[]> = {
+        'heap-sort-demo': [18, 5, 24, 9, 14, 3, 21],
+        'heap-sort-reverse': [35, 30, 25, 20, 15, 10, 5],
+        'heap-sort-dupes': [12, 5, 12, 3, 19, 5, 8],
+      };
+      const arr = demos[presetKey];
+      setHeapArr(arr);
+      setSteps(generateHeapSortSteps(arr));
       setStepIdx(0);
       setIsPlaying(true);
     } else if (presetKey === 'clear') {
@@ -616,31 +683,120 @@ export function TreeSandbox({ initialMode = 'avl' }: TreeSandboxProps) {
               <div className="text-xs font-semibold text-slate-500">Guided Demonstrations</div>
               <div className="grid grid-cols-1 gap-2">
                 {mode === 'bst' && (
-                  <button
-                    type="button"
-                    onClick={() => runPreset('bst-skewed')}
-                    className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
-                  >
-                    Insert Sorted [10, 20, 30, 40, 50] (Show O(n) Skew)
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('bst-skewed')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Insert Sorted [10, 20, 30, 40, 50] (Show O(n) Right-Skew)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('bst-zigzag')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Insert Zigzag [10, 50, 20, 40, 30] (Alternating Skew)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('bst-delete-root')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Delete 2-Child Root 50 (Inorder Successor Replacement)
+                    </button>
+                  </>
                 )}
                 {mode === 'avl' && (
-                  <button
-                    type="button"
-                    onClick={() => runPreset('avl-4-rotations')}
-                    className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
-                  >
-                    Run Sequence [40, 20, 10, 25, 30, 22, 50] (All 4 Rotations)
-                  </button>
+                  <>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => runPreset('avl-ll')}
+                        className="text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                      >
+                        LL Case [30, 20, 10]
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => runPreset('avl-rr')}
+                        className="text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                      >
+                        RR Case [10, 20, 30]
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => runPreset('avl-lr')}
+                        className="text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                      >
+                        LR Case [30, 10, 20]
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => runPreset('avl-rl')}
+                        className="text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                      >
+                        RL Case [10, 30, 20]
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('avl-4-rotations')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Multi-Rotation Sequence [40, 20, 10, 25, 30, 22, 50]
+                    </button>
+                  </>
+                )}
+                {mode === 'min-heap' && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-siftup')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Insert Global Min 2 (Full siftUp to Root)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-extract2')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Double extractMin() Cascade (Pop 5, Then 9)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-reverse')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Insert Descending [50, 40, 30, 20, 10] (Max Bubble-Ups)
+                    </button>
+                  </>
                 )}
                 {mode === 'heap-sort' && (
-                  <button
-                    type="button"
-                    onClick={() => runPreset('heap-sort-demo')}
-                    className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
-                  >
-                    Replay Full Heap Sort on [18, 5, 24, 9, 14, 3, 21]
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-sort-demo')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Unsorted Array [18, 5, 24, 9, 14, 3, 21]
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-sort-reverse')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Reverse-Sorted [35, 30, 25, 20, 15, 10, 5] (Already Max-Heap)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => runPreset('heap-sort-dupes')}
+                      className="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg hover:border-sky-300 hover:bg-sky-50/40 transition-colors"
+                    >
+                      Duplicate Keys [12, 5, 12, 3, 19, 5, 8]
+                    </button>
+                  </>
                 )}
                 <div className="flex gap-2">
                   <button
