@@ -8,15 +8,34 @@ Apply your DFS call-stack and BFS queue intuition from [Session 02 Lesson](../RE
 
 ### Exercise 2.1 — Four Traversals on One Tree
 Trace **Preorder**, **Inorder**, **Postorder**, and **Level-Order** on the following tree:
-```text
-          M
-        /   \
-       G     T
-      / \   / \
-     C   J P   W
-        /
-       H
-```
+
+<svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8-node binary tree M, G, T, C, J, P, W, H for traversal practice">
+  <rect x="0" y="0" width="560" height="270" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="20" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Exercise 2.1 Binary Tree (8 Nodes)</text>
+  <line x1="280" y1="62" x2="175" y2="118" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="280" y1="62" x2="385" y2="118" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="175" y1="118" x2="115" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="175" y1="118" x2="235" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="385" y1="118" x2="325" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="385" y1="118" x2="445" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="235" y1="176" x2="200" y2="232" stroke="#64748B" stroke-width="2.2"/>
+  <circle cx="280" cy="62" r="20" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="280" y="67" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#FFFFFF">M</text>
+  <circle cx="175" cy="118" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="175" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#0F172A">G</text>
+  <circle cx="385" cy="118" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="385" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#0F172A">T</text>
+  <circle cx="115" cy="176" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="115" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">C</text>
+  <circle cx="235" cy="176" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="235" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#0F172A">J</text>
+  <circle cx="325" cy="176" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="325" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">P</text>
+  <circle cx="445" cy="176" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="445" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">W</text>
+  <circle cx="200" cy="232" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="200" y="237" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">H</text>
+</svg>
 
 <details><summary>Show Solution</summary>
 

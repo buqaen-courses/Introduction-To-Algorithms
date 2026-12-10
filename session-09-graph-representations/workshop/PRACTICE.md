@@ -22,14 +22,47 @@ An **undirected** unweighted graph has vertices `{A, B, C, D, E}` and edges:
    - `D: [B, C, E]` (deg 3)
    - `E: [C, D]` (deg 2)
 2. **Adjacency Matrix** (symmetric across the main diagonal!):
-```text
-    A B C D E
-A [ 0 1 1 0 0 ]
-B [ 1 0 0 1 0 ]
-C [ 1 0 0 1 1 ]
-D [ 0 1 1 0 1 ]
-E [ 0 0 1 1 0 ]
-```
+
+<svg viewBox="0 0 420 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symmetric 5x5 adjacency matrix for vertices A through E">
+  <rect x="0" y="0" width="420" height="265" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="20" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">5 × 5 Adjacency Matrix (Undirected Symmetric)</text>
+  <text x="116" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">A</text>
+  <text x="168" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">B</text>
+  <text x="220" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">C</text>
+  <text x="272" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">D</text>
+  <text x="324" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">E</text>
+  <text x="64" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">A</text>
+  <text x="64" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">B</text>
+  <text x="64" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">C</text>
+  <text x="64" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">D</text>
+  <text x="64" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">E</text>
+  <rect x="90" y="64" width="52" height="38" fill="#F1F5F9" stroke="#CBD5E1"/><text x="116" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">0</text>
+  <rect x="142" y="64" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="168" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="194" y="64" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="220" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="246" y="64" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="272" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="298" y="64" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="324" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="90" y="102" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="116" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="142" y="102" width="52" height="38" fill="#F1F5F9" stroke="#CBD5E1"/><text x="168" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">0</text>
+  <rect x="194" y="102" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="220" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="246" y="102" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="272" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="298" y="102" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="324" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="90" y="140" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="116" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="142" y="140" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="168" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="194" y="140" width="52" height="38" fill="#F1F5F9" stroke="#CBD5E1"/><text x="220" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">0</text>
+  <rect x="246" y="140" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="272" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="298" y="140" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="324" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="90" y="178" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="116" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="142" y="178" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="168" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="194" y="178" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="220" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="246" y="178" width="52" height="38" fill="#F1F5F9" stroke="#CBD5E1"/><text x="272" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">0</text>
+  <rect x="298" y="178" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="324" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="90" y="216" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="116" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="142" y="216" width="52" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><text x="168" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="194" y="216" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="220" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="246" y="216" width="52" height="38" fill="#EFF6FF" stroke="#CBD5E1"/><text x="272" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0284C7">1</text>
+  <rect x="298" y="216" width="52" height="38" fill="#F1F5F9" stroke="#CBD5E1"/><text x="324" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">0</text>
+</svg>
+
 3. **Handshaking check**: $2 + 2 + 3 + 3 + 2 = 12 = 2 \times 6 = 2|E|$. Exact match!
 
 </details>

@@ -197,26 +197,65 @@ Let $n$ be the number of nodes and $h$ be the height of the tree. Note that for 
 
 #### Sample A — Arithmetic Expression Tree (`(3 + 4) * (9 - 2)`)
 Compilers parse mathematical formulas into a **Full Binary Tree** where every **internal node** is an operator (`+`, `-`, `*`) and every **leaf** is a number:
-```text
-          *          (Depth 0, Height 2, Degree 2)
-        /   \
-       +     -       (Depth 1, Height 1, Degree 2 each)
-      / \   / \
-     3   4 9   2     (Depth 2, Height 0, Leaves: Degree 0)
-```
+
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arithmetic expression tree for (3 + 4) * (9 - 2)">
+  <rect x="0" y="0" width="720" height="250" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="24" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Expression Tree: (3 + 4) * (9 - 2)</text>
+  <line x1="250" y1="68" x2="155" y2="132" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="250" y1="68" x2="345" y2="132" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="155" y1="132" x2="105" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="155" y1="132" x2="205" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="345" y1="132" x2="295" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="345" y1="132" x2="395" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <circle cx="250" cy="68" r="21" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="250" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="700" fill="#FFFFFF">*</text>
+  <circle cx="155" cy="132" r="20" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="155" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700" fill="#0F172A">+</text>
+  <circle cx="345" cy="132" r="20" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="345" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700" fill="#0F172A">-</text>
+  <circle cx="105" cy="198" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="105" y="203" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">3</text>
+  <circle cx="205" cy="198" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="205" y="203" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">4</text>
+  <circle cx="295" cy="198" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="295" y="203" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">9</text>
+  <circle cx="395" cy="198" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="395" y="203" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#065F46">2</text>
+  <line x1="448" y1="50" x2="448" y2="218" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="466" y="72" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0369A1">Depth 0 · Height 2 · deg=2</text>
+  <text x="466" y="136" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">Depth 1 · Height 1 · deg=2 each</text>
+  <text x="466" y="202" font-family="IBM Plex Mono, monospace" font-size="12" fill="#059669">Depth 2 · Height 0 · Leaves (deg=0)</text>
+</svg>
+
 - **Nodes**: `7` (3 internal operators + 4 leaf numbers). **Edges**: `6`.
 - Notice: Because every operator has exactly 2 operands and all 4 numbers sit at depth 2, this tree is simultaneously **Full**, **Complete**, AND **Perfect**!
 
 #### Sample B — Unix Directory Hierarchy (General $k$-ary Rooted Tree)
 Trees do not have to be binary! A filesystem folder can contain 0, 1, or 50 children:
-```text
-/home (depth 0, height 2, degree 2)
-├── docs (depth 1, height 1, degree 2)
-│   ├── syllabus.pdf (depth 2, leaf)
-│   └── notes.md     (depth 2, leaf)
-└── src  (depth 1, height 1, degree 1)
-    └── server.ts    (depth 2, leaf)
-```
+
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unix directory hierarchy modeled as a general rooted k-ary tree">
+  <rect x="0" y="0" width="720" height="250" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="24" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Unix Directory Tree (General Rooted Tree)</text>
+  <line x1="360" y1="74" x2="210" y2="132" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="360" y1="74" x2="535" y2="132" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="210" y1="132" x2="125" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="210" y1="132" x2="295" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="535" y1="132" x2="535" y2="198" stroke="#64748B" stroke-width="2.2"/>
+  <rect x="275" y="48" width="170" height="36" rx="8" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="360" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#FFFFFF">/home (d=0, h=2)</text>
+  <rect x="135" y="112" width="150" height="36" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="210" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0F172A">docs (deg=2, h=1)</text>
+  <rect x="460" y="112" width="150" height="36" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="535" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0F172A">src (deg=1, h=1)</text>
+  <rect x="52" y="180" width="146" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="125" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">syllabus.pdf</text>
+  <rect x="225" y="180" width="140" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="295" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">notes.md</text>
+  <rect x="465" y="180" width="140" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="535" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">server.ts</text>
+  <text x="360" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#475569">Green nodes are leaves (depth 2, height 0, degree 0) · Blue boxes are internal directories</text>
+</svg>
+
 - Notice how a node's **degree** is simply its direct child count (`degree(/home) = 2`, `degree(src) = 1`), while **subtree size** counts all descendants (`size(docs) = 3`).
 
 #### Sample C — Why Flat Arrays Fail on a Right-Skewed 4-Node Tree

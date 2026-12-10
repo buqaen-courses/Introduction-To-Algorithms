@@ -181,25 +181,73 @@ Let $n$ be the number of nodes, $h$ be the height of the tree, and $w$ be the ma
 
 #### Sample A — Evaluating an Expression Tree With Postorder
 Take the expression tree for `(8 - 3) * (2 + 4)`:
-```text
-        *
-       / \
-      -   +
-     / \ / \
-    8  3 2  4
-```
+
+<svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Expression tree for (8 - 3) * (2 + 4)">
+  <rect x="0" y="0" width="680" height="235" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="22" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Expression Tree: (8 - 3) * (2 + 4)</text>
+  <line x1="220" y1="64" x2="135" y2="126" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="220" y1="64" x2="305" y2="126" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="135" y1="126" x2="90" y2="190" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="135" y1="126" x2="180" y2="190" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="305" y1="126" x2="260" y2="190" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="305" y1="126" x2="350" y2="190" stroke="#64748B" stroke-width="2.2"/>
+  <circle cx="220" cy="64" r="20" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="220" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="700" fill="#FFFFFF">*</text>
+  <circle cx="135" cy="126" r="19" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="135" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700" fill="#0F172A">-</text>
+  <circle cx="305" cy="126" r="19" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="305" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700" fill="#0F172A">+</text>
+  <circle cx="90" cy="190" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="90" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">8</text>
+  <circle cx="180" cy="190" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="180" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">3</text>
+  <circle cx="260" cy="190" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="260" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">2</text>
+  <circle cx="350" cy="190" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="350" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">4</text>
+  <rect x="405" y="48" width="252" height="162" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="422" y="74" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bottom-Up Evaluation (Postorder)</text>
+  <text x="422" y="104" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">1. Left subtree:  8 - 3 = 5</text>
+  <text x="422" y="132" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">2. Right subtree: 2 + 4 = 6</text>
+  <text x="422" y="160" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#0284C7">3. Root multiply: 5 * 6 = 30</text>
+  <text x="422" y="192" font-family="IBM Plex Mono, monospace" font-size="11" fill="#64748B">Postfix RPN: 8 3 - 2 4 + *</text>
+</svg>
+
 - **Preorder (`N-L-R`)** → Prefix notation: `* - 8 3 + 2 4`
 - **Inorder (`L-N-R`)** → Infix notation (with parentheses): `(8 - 3) * (2 + 4)`
 - **Postorder (`L-R-N`)** → Postfix (RPN): `8 3 - 2 4 + *` → evaluates bottom-up: `(8 - 3) = 5`, `(2 + 4) = 6`, `5 * 6 = 30`!
 
 #### Sample B — Asymmetric Tree With Missing Children
-```text
-        10
-       /  \
-      5    20
-       \   /
-        8 15
-```
+
+<svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asymmetric binary tree with root 10, left child 5 with right child 8, and right child 20 with left child 15">
+  <rect x="0" y="0" width="640" height="235" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="22" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Asymmetric Binary Tree (Missing Left/Right Children)</text>
+  <line x1="220" y1="64" x2="135" y2="128" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="220" y1="64" x2="305" y2="128" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="135" y1="128" x2="180" y2="192" stroke="#0284C7" stroke-width="2.2"/>
+  <line x1="305" y1="128" x2="260" y2="192" stroke="#0284C7" stroke-width="2.2"/>
+  <line x1="135" y1="128" x2="90" y2="192" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.5"/>
+  <line x1="305" y1="128" x2="350" y2="192" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.5"/>
+  <circle cx="90" cy="192" r="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <text x="90" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#94A3B8">null</text>
+  <circle cx="350" cy="192" r="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <text x="350" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#94A3B8">null</text>
+  <circle cx="220" cy="64" r="20" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="220" y="69" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#FFFFFF">10</text>
+  <circle cx="135" cy="128" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="135" y="133" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">5</text>
+  <circle cx="305" cy="128" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="305" y="133" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">20</text>
+  <circle cx="180" cy="192" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="180" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">8</text>
+  <circle cx="260" cy="192" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="260" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">15</text>
+  <rect x="400" y="56" width="218" height="148" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="416" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Why Direction Matters</text>
+  <text x="416" y="110" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#334155">5.left = null, 5.right = 8</text>
+  <text x="416" y="136" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#334155">20.left = 15, 20.right = null</text>
+  <text x="416" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#059669">Right-side view: [10, 20, 15]</text>
+</svg>
 | Traversal | Exact Output | Why? |
 | :--- | :--- | :--- |
 | **Preorder** | `[10, 5, 8, 20, 15]` | Visit root `10`, dive left (`5 → 8`), dive right (`20 → 15`) |

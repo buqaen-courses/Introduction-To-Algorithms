@@ -8,15 +8,32 @@ Complete these guided trace problems and coding exercises after reading [Session
 
 ### Exercise 1.1 — Measure Every Node
 Consider the following 7-node binary tree:
-```text
-        10
-       /  \
-     20    30
-    /        \
-  40          50
- /  \
-60  70
-```
+
+<svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7-node binary tree for Exercise 1.1">
+  <rect x="0" y="0" width="560" height="270" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="20" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Exercise 1.1 Binary Tree (7 Nodes)</text>
+  <line x1="280" y1="62" x2="180" y2="118" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="280" y1="62" x2="380" y2="118" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="180" y1="118" x2="120" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="380" y1="118" x2="440" y2="176" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="120" y1="176" x2="72" y2="232" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="120" y1="176" x2="168" y2="232" stroke="#64748B" stroke-width="2.2"/>
+  <circle cx="280" cy="62" r="20" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+  <text x="280" y="67" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#FFFFFF">10</text>
+  <circle cx="180" cy="118" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="180" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">20</text>
+  <circle cx="380" cy="118" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="380" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">30</text>
+  <circle cx="120" cy="176" r="19" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="120" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#0F172A">40</text>
+  <circle cx="440" cy="176" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="440" y="181" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">50</text>
+  <circle cx="72" cy="232" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="72" y="237" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">60</text>
+  <circle cx="168" cy="232" r="19" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="168" y="237" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#065F46">70</text>
+</svg>
+
 Fill in a table listing **Parent**, **Degree**, **Depth**, and **Height** for every node (`10, 20, 30, 40, 50, 60, 70`). Then classify the tree: Is it **Full**, **Complete**, or **Perfect**?
 
 <details><summary>Show Solution</summary>

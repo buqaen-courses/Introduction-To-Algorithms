@@ -39,25 +39,71 @@ Compute the final all-pairs shortest-path matrix `D` after `k = 0, 1, 2, 3`. Wha
 <details><summary>Show Solution</summary>
 
 - **Initial `W`**:
-```text
-    0  1  2  3
-0 [ 0, 3, ∞, 7 ]
-1 [ 8, 0, 2, ∞ ]
-2 [ 5, ∞, 0, 1 ]
-3 [ 2, ∞, ∞, 0 ]
-```
+
+<svg viewBox="0 0 360 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Initial 4x4 weight matrix W before Floyd-Warshall iterations">
+  <rect x="0" y="0" width="360" height="228" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="20" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Initial Weight Matrix W (k = -1)</text>
+  <text x="108" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">0</text>
+  <text x="164" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">1</text>
+  <text x="220" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">2</text>
+  <text x="276" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">3</text>
+  <text x="56" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">0</text>
+  <text x="56" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">1</text>
+  <text x="56" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">2</text>
+  <text x="56" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">3</text>
+  <rect x="80" y="64" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="108" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="136" y="64" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="164" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">3</text>
+  <rect x="192" y="64" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="220" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">∞</text>
+  <rect x="248" y="64" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="276" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">7</text>
+  <rect x="80" y="100" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="108" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">8</text>
+  <rect x="136" y="100" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="164" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="192" y="100" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="220" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">2</text>
+  <rect x="248" y="100" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="276" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">∞</text>
+  <rect x="80" y="136" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="108" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">5</text>
+  <rect x="136" y="136" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="164" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">∞</text>
+  <rect x="192" y="136" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="220" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="248" y="136" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="276" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">1</text>
+  <rect x="80" y="172" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="108" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">2</text>
+  <rect x="136" y="172" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="164" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">∞</text>
+  <rect x="192" y="172" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="220" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#94A3B8">∞</text>
+  <rect x="248" y="172" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="276" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+</svg>
+
 - **After `k = 0`**: `3→0→1 = 5`, `3→0→3 = 9 (no)`, `2→0→1 = 8`, `1→0→3 = 15`.
 - **After `k = 1`**: `0→1→2 = 5`, `2→1→2 = 10 (no)`, `3→1→2 = 5 + 2 = 7`!
 - **After `k = 2`**: `0→2→3 = 5 + 1 = 6` (beats 7!), `1→2→0 = 7` (beats 8!), `1→2→3 = 3`!
 - **After `k = 3`**: `2→3→0 = 3` (beats 5!), `2→3→1 = 1 + 5 = 6` (beats 8!), `1→3→0 = 3 + 2 = 5` (beats 7!).
 - **Final `D`**:
-```text
-    0  1  2  3
-0 [ 0, 3, 5, 6 ]
-1 [ 5, 0, 2, 3 ]
-2 [ 3, 6, 0, 1 ]
-3 [ 2, 5, 7, 0 ]
-```
+
+<svg viewBox="0 0 360 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Final 4x4 all-pairs shortest path distance matrix D">
+  <rect x="0" y="0" width="360" height="228" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="20" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Final Distance Matrix D (After k = 3)</text>
+  <text x="108" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">0</text>
+  <text x="164" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">1</text>
+  <text x="220" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">2</text>
+  <text x="276" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">3</text>
+  <text x="56" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">0</text>
+  <text x="56" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">1</text>
+  <text x="56" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">2</text>
+  <text x="56" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">3</text>
+  <rect x="80" y="64" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="108" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="136" y="64" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="164" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">3</text>
+  <rect x="192" y="64" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="220" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">5</text>
+  <rect x="248" y="64" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="276" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">6</text>
+  <rect x="80" y="100" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="108" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">5</text>
+  <rect x="136" y="100" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="164" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="192" y="100" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="220" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">2</text>
+  <rect x="248" y="100" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="276" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">3</text>
+  <rect x="80" y="136" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="108" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">3</text>
+  <rect x="136" y="136" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="164" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">6</text>
+  <rect x="192" y="136" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="220" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+  <rect x="248" y="136" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="276" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">1</text>
+  <rect x="80" y="172" width="56" height="36" fill="#FFFFFF" stroke="#CBD5E1"/><text x="108" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0F172A">2</text>
+  <rect x="136" y="172" width="56" height="36" fill="#ECFDF5" stroke="#CBD5E1"/><text x="164" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#059669">5</text>
+  <rect x="192" y="172" width="56" height="36" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="220" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#0369A1">7</text>
+  <rect x="248" y="172" width="56" height="36" fill="#F1F5F9" stroke="#CBD5E1"/><text x="276" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#64748B">0</text>
+</svg>
+
 Shortest path `3 → 2` has distance **`7`** (`3 → 0 → 1 → 2 = 2 + 3 + 2 = 7`).
 
 </details>
